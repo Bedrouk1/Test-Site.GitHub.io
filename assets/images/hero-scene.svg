@@ -1,0 +1,49 @@
+<!-- BEDROUK original artwork. Copyright © 2026 BEDROUK. All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" fill="none">
+<defs>
+ <linearGradient id="sky" x1="900" y1="0" x2="900" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#050713"/><stop offset=".52" stop-color="#090D26"/><stop offset="1" stop-color="#030711"/></linearGradient>
+ <radialGradient id="nebula"><stop stop-color="#5937BB" stop-opacity=".75"/><stop offset=".45" stop-color="#243F9B" stop-opacity=".28"/><stop offset="1" stop-color="#14234A" stop-opacity="0"/></radialGradient>
+ <radialGradient id="planet"><stop stop-color="#A6B8FF"/><stop offset=".4" stop-color="#5863C6"/><stop offset=".76" stop-color="#222C6D"/><stop offset="1" stop-color="#080E2B"/></radialGradient>
+ <linearGradient id="rim" x1="720" y1="100" x2="1390" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#4DE3FF"/><stop offset=".4" stop-color="#8B6CFF"/><stop offset="1" stop-color="#172E79" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mountain" x1="0" y1="600" x2="0" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#18234A"/><stop offset="1" stop-color="#030711"/></linearGradient>
+ <linearGradient id="water" x1="900" y1="650" x2="900" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#17275C" stop-opacity=".8"/><stop offset="1" stop-color="#020611"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="45"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1800" height="1000" fill="url(#sky)"/>
+<ellipse cx="1240" cy="320" rx="600" ry="370" fill="url(#nebula)" filter="url(#blur)"/>
+<ellipse cx="310" cy="410" rx="440" ry="250" fill="#32258B" opacity=".18" filter="url(#blur)"/>
+<g fill="#DDEBFF">
+ <circle cx="125" cy="104" r="2"/><circle cx="208" cy="240" r="1.5"/><circle cx="330" cy="73" r="2"/><circle cx="470" cy="181" r="1.4"/><circle cx="570" cy="84" r="1.7"/><circle cx="688" cy="230" r="1.3"/><circle cx="802" cy="98" r="2"/><circle cx="945" cy="150" r="1.4"/><circle cx="1056" cy="64" r="2"/><circle cx="1160" cy="166" r="1.5"/><circle cx="1290" cy="70" r="2"/><circle cx="1456" cy="165" r="1.7"/><circle cx="1590" cy="92" r="1.4"/><circle cx="1712" cy="245" r="2"/><circle cx="150" cy="360" r="1.5"/><circle cx="420" cy="310" r="1.3"/><circle cx="615" cy="380" r="1.5"/><circle cx="790" cy="330" r="1.2"/><circle cx="1440" cy="400" r="1.5"/><circle cx="1660" cy="510" r="1.4"/><circle cx="80" cy="570" r="1.2"/><circle cx="290" cy="520" r="1.3"/><circle cx="530" cy="500" r="1.4"/><circle cx="1700" cy="350" r="1.3"/>
+</g>
+<g opacity=".85">
+ <circle cx="1210" cy="350" r="300" fill="#6C71DD" opacity=".23" filter="url(#glow)"/>
+ <circle cx="1210" cy="330" r="275" fill="url(#planet)"/>
+ <circle cx="1210" cy="330" r="284" stroke="url(#rim)" stroke-width="8" opacity=".85"/>
+ <path d="M958 255c75-87 170-119 275-98 62 12 123 44 171 85-80-40-149-48-219-31-77 19-145 39-227 44Z" fill="#D5D8FF" opacity=".12"/>
+ <path d="M1000 485c95-54 213-74 334-40 47 13 94 37 129 64-82-34-172-43-251-24-78 18-144 28-212 0Z" fill="#111B52" opacity=".5"/>
+ <path d="M1054 156c88-65 192-76 291-31" stroke="#D0E4FF" stroke-opacity=".22" stroke-width="12" stroke-linecap="round"/>
+ <ellipse cx="1210" cy="330" rx="356" ry="74" transform="rotate(-18 1210 330)" stroke="#7E85FF" stroke-opacity=".55" stroke-width="3"/>
+ <ellipse cx="1210" cy="330" rx="392" ry="98" transform="rotate(-18 1210 330)" stroke="#2CDFFF" stroke-opacity=".4" stroke-width="2"/>
+</g>
+<path d="M0 660 105 574l93 63 118-132 126 150 105-88 115 97 114-122 97 82 115-70 116 91 112-150 93 91 115-116 100 102 96-73v468H0V660Z" fill="url(#mountain)"/>
+<path d="m0 748 165-106 110 50 116-72 147 108 130-106 122 94 132-103 129 76 95-83 148 82 117-62 189 107v267H0V748Z" fill="#060B1A"/>
+<path d="M0 710c155-23 302 34 466 8 173-27 256-22 399 16 160 42 294 24 450-2 150-25 319-5 485 20v248H0V710Z" fill="url(#water)" opacity=".95"/>
+<path d="M0 744c255-10 389 44 592 31 188-13 284-23 447 5 190 33 428-11 761 18" stroke="#32C8FF" stroke-opacity=".26" stroke-width="3"/>
+<path d="M830 700c20 4 45 8 70 9" stroke="#8A6DFF" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M965 704c34 3 75 6 118 3" stroke="#4DE3FF" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+<path d="M1080 742c-126 18-211 17-315 8m475 28c-78 13-139 15-218 12m380 20c-80 9-138 8-213 6" stroke="#5D8EFF" stroke-opacity=".27" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(824 547)">
+ <ellipse cx="44" cy="149" rx="64" ry="13" fill="#03050E" opacity=".8"/>
+ <path d="M36 18c-22 5-29 25-27 45l-8 19 14 16 8 52-18 26h93l-17-29 8-48 14-17-12-19c-1-28-11-46-31-48-7-1-15 0-24 3Z" fill="#050713"/>
+ <path d="M21 47c3-23 15-36 33-36 20 0 32 15 33 39-16-8-34-12-66-3Z" fill="#10152F"/>
+ <path d="M29 49c9-17 22-22 34-18 12 4 19 15 18 29-15-7-33-10-52-11Z" fill="#02040B"/>
+ <path d="m12 81-20 65 15 6 26-45m58-27 26 63-14 8-31-43" fill="#080C1B"/>
+ <path d="M36 154h18v29H28Zm31 0h17l15 29H62Z" fill="#050711"/>
+ <path d="M4 181h36v6H0Zm61 0h39v6H62Z" fill="#10182B"/>
+ <path d="M34 57c11-4 22-4 34 0" stroke="#7D65FF" stroke-opacity=".55" stroke-width="2"/>
+</g>
+<path d="M900 600v-160" stroke="#6B68FF" stroke-width="2" opacity=".28" filter="url(#glow)"/>
+<path d="M900 610v-90" stroke="#4DE3FF" stroke-width="1.5" opacity=".5"/>
+<rect width="1800" height="1000" fill="url(#sky)" opacity=".1"/>
+</svg>

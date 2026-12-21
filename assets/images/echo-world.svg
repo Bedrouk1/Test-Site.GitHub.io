@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#76bafa"/><stop offset=".55" stop-color="#d7ddf8"/><stop offset="1" stop-color="#f4b58c"/></linearGradient><linearGradient id="hill" x2="0" y2="1"><stop stop-color="#3d8c80"/><stop offset="1" stop-color="#102e39"/></linearGradient><linearGradient id="castle" x2="0" y2="1"><stop stop-color="#e7e0d2"/><stop offset="1" stop-color="#7f849b"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="960" height="540" fill="url(#sky)"/><circle cx="780" cy="95" r="48" fill="#fff0cf" opacity=".7"/>
+<g fill="#fff" opacity=".6"><ellipse cx="190" cy="155" rx="105" ry="23"/><ellipse cx="244" cy="149" rx="55" ry="30"/><ellipse cx="665" cy="185" rx="115" ry="22"/></g>
+<path d="M0 330 130 190l97 120 128-170 142 175 120-147 132 150 113-105 98 117v210H0Z" fill="#607aab" opacity=".78"/>
+<path d="M0 380 150 270l94 75 110-112 128 128 102-88 119 94 111-74 146 92v155H0Z" fill="#274e69"/>
+<path d="M0 415c175-70 270-44 418-11 135 30 228-5 339-20 82-11 145 11 203 38v118H0Z" fill="url(#hill)"/>
+<path d="M0 460c120-40 243-15 355 19 142 42 237 8 340-21 120-34 185-7 265 15v67H0Z" fill="#1a4f4b"/>
+<g transform="translate(430 125)">
+ <path d="M30 210V96h52V45h43V15h46v30h45v51h55v114Z" fill="url(#castle)" stroke="#eaf3ff" stroke-width="4"/>
+ <path d="M15 105h62V51l31-27 31 27v54h55V5l34 34v66h72v105H15Z" fill="#9da8bc" opacity=".72"/>
+ <g fill="#29365c"><path d="M98 65h15v35H98Zm78 0h16v38h-16Zm65 50h15v31h-15Zm-155 2h17v34H86Z"/></g>
+ <path d="M145 210v-80h38v80" fill="#47567b"/><path d="M138 130h52l-26-42Z" fill="#e4e8ef"/>
+ <g fill="#273250"><path d="M0 97h20v113H0Zm-7 0 17-35 17 35Zm280 13h20v100h-20Zm-8 0 18-37 18 37Z"/></g>
+ <g fill="#f1c98f"><rect x="106" y="145" width="10" height="18" rx="5"/><rect x="183" y="145" width="10" height="18" rx="5"/><rect x="243" y="145" width="9" height="18" rx="5"/></g>
+</g>
+<g fill="#123a3c"><path d="M58 452 92 326l34 126Zm60 0 34-165 35 165Zm671 0 40-153 39 153Zm68 0 31-119 33 119Z"/></g>
+<path d="M0 488c175-50 271-30 393 18 112 44 200 27 303-11 96-34 165-24 264 6v39H0Z" fill="#102e32"/>
+<g fill="#61dfbd" opacity=".8"><circle cx="175" cy="452" r="5"/><circle cx="225" cy="470" r="4"/><circle cx="718" cy="467" r="5"/><circle cx="755" cy="485" r="4"/></g>
+</svg>

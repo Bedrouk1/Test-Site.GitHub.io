@@ -1,0 +1,23 @@
+<!-- BEDROUK original artwork. Copyright © 2026 BEDROUK. All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 760" fill="none">
+<defs>
+ <linearGradient id="cloak" x1="170" y1="180" x2="570" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#252A5F"/><stop offset=".48" stop-color="#10162E"/><stop offset="1" stop-color="#050914"/></linearGradient>
+ <linearGradient id="hood" x1="250" y1="95" x2="485" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#5963BB"/><stop offset=".45" stop-color="#171D49"/><stop offset="1" stop-color="#050914"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#765BFF" stop-opacity=".65"/><stop offset="1" stop-color="#765BFF" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="700" height="760" rx="42" fill="#070B19"/>
+<circle cx="365" cy="340" r="285" fill="url(#aura)" filter="url(#blur)"/>
+<ellipse cx="355" cy="408" rx="257" ry="89" transform="rotate(-22 355 408)" stroke="#8A64FF" stroke-width="3" stroke-opacity=".65"/>
+<ellipse cx="355" cy="408" rx="285" ry="112" transform="rotate(22 355 408)" stroke="#28DFFF" stroke-width="2" stroke-opacity=".42"/>
+<path d="M115 760c14-166 87-273 198-300 40-10 83-10 125 0 113 29 183 135 194 300H115Z" fill="url(#cloak)"/>
+<path d="M215 760c17-123 63-232 135-267 73 35 118 144 135 267H215Z" fill="#0A1023"/>
+<path d="M233 317c-7-141 49-244 122-244 93 0 145 111 119 259-7 42-22 80-52 107l-138-2c-32-31-48-71-51-120Z" fill="url(#hood)"/>
+<path d="M255 330c-8-99 27-184 99-196 72-12 117 68 106 176-3 40-17 86-48 116l-117-6c-25-21-37-50-40-90Z" fill="#030711"/>
+<path d="M276 289c19-38 46-59 79-62 33-4 66 11 91 44-33-16-59-20-87-15-30 5-55 16-83 33Z" fill="#20295C"/>
+<path d="M234 324c-12-72 1-152 41-208 33-47 80-69 137-62 73 9 120 70 132 155-29-48-66-78-112-87-54-10-103 8-137 45-27 29-48 84-61 157Z" stroke="#6C72E9" stroke-width="13" stroke-opacity=".28"/>
+<path d="M270 385c16-4 29-7 45-9m83 0c17 1 32 4 45 9" stroke="#101832" stroke-width="7" stroke-linecap="round"/>
+<path d="M238 431c-39 32-69 82-91 148m347-148c40 32 71 82 93 148" stroke="#7866FF" stroke-opacity=".44" stroke-width="4"/>
+<path d="M302 488c40 19 81 19 121 0" stroke="#30DFFF" stroke-opacity=".2" stroke-width="3"/>
+<circle cx="171" cy="211" r="5" fill="#4DE3FF"/><circle cx="554" cy="493" r="4" fill="#9B6BFF"/><circle cx="480" cy="146" r="3" fill="#4DE3FF"/>
+</svg>
