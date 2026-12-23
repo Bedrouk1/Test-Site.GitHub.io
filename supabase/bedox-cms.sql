@@ -90,3 +90,15 @@ drop policy if exists "Bedox admins update media" on storage.objects;
 create policy "Bedox admins update media" on storage.objects for update to authenticated using (bucket_id = 'bedox-media' and public.bedox_is_admin()) with check (bucket_id = 'bedox-media' and public.bedox_is_admin());
 drop policy if exists "Bedox admins delete media" on storage.objects;
 create policy "Bedox admins delete media" on storage.objects for delete to authenticated using (bucket_id = 'bedox-media' and public.bedox_is_admin());
+
+-- Global website settings (JSON values allow theme, contact, SEO and feature flags).
+create table if not exists public.bedox_settings (
+ key text primary key check (char_length(key) between 1 and 120),
+ value jsonb not null default '{}'::jsonb,
+ updated_at timestamptz not null default now()
+);
+alter table public.bedox_settings enable row level security;
+revoke all on public.bedox_settings from anon, authenticated;
+grant select, insert, update, delete on public.bedox_settings to authenticated;
+drop policy if exists "admins manage settings" on public.bedox_settings;
+create policy "admins manage settings" on public.bedox_settings for all to authenticated using (public.bedox_is_admin()) with check (public.bedox_is_admin());
