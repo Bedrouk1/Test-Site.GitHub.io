@@ -90,3 +90,35 @@ revoke all on public.bedox_settings from anon, authenticated;
 grant select, insert, update, delete on public.bedox_settings to authenticated;
 drop policy if exists "admins manage settings" on public.bedox_settings;
 create policy "admins manage settings" on public.bedox_settings for all to authenticated using (public.bedox_is_admin()) with check (public.bedox_is_admin());
+
+-- Keep modification timestamps accurate when CMS records are edited.
+create or replace function public.bedox_set_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists bedox_projects_set_updated_at on public.bedox_projects;
+create trigger bedox_projects_set_updated_at
+before update on public.bedox_projects
+for each row execute function public.bedox_set_updated_at();
+
+drop trigger if exists bedox_posts_set_updated_at on public.bedox_posts;
+create trigger bedox_posts_set_updated_at
+before update on public.bedox_posts
+for each row execute function public.bedox_set_updated_at();
+
+drop trigger if exists bedox_services_set_updated_at on public.bedox_services;
+create trigger bedox_services_set_updated_at
+before update on public.bedox_services
+for each row execute function public.bedox_set_updated_at();
+
+drop trigger if exists bedox_settings_set_updated_at on public.bedox_settings;
+create trigger bedox_settings_set_updated_at
+before update on public.bedox_settings
+for each row execute function public.bedox_set_updated_at();
