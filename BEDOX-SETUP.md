@@ -1,19 +1,25 @@
 # Bedox — Digital Studio
 
-This branch contains the Bedox company rebrand of the website.
+This repository contains the Bedox company website.
 
-## Pages
+## Public pages
+
 - `index.html`: company homepage
-- `services.html`: service catalogue
-- `projects.html`: existing project portfolio (legacy content retained)
-- `ml-academy.html`: retained Machine Learning learning section
-- `contact.html`: project inquiry form shell
-- `admin.html`: unlisted admin sign-in shell
+- `services.html`: services
+- `projects.html`: ECHO, AURA Agent and Macro Studio showcase
+- `ml-academy.html`: Machine Learning Learning Lab
+- `insights.html`: articles and notes
+- `contact.html`: project inquiry form; it opens a prefilled Telegram message for the visitor to review and send
+- `admin.html`: unlisted administrator sign-in page
 
-## Important deployment notes
-The public website is static on GitHub Pages. Contact delivery and the full CMS require a backend. The storefront has been removed from the public site. The admin password must never be hard-coded into public JavaScript or HTML. Configure a Supabase Auth administrator account, tables, storage, and row-level security before enabling content management. The requested passphrase should be set only as the private password for that Auth account, not committed to this repository.
+## Deployment and backend
 
-The contact form needs a real company email address configured in `contact.html`. The current form deliberately does not pretend to send messages until that is configured.
+The public website is static and hosted with GitHub Pages. The contact form currently opens Telegram; it does not store messages in Supabase or send email automatically.
+
+The admin panel requires a configured Supabase project. Run `supabase/bedox-cms.sql`, create a private admin Auth user, assign `app_metadata.role = admin` from the Supabase dashboard or a trusted server, and place only the project URL and anon/public key in `assets/js/bedox-config.js`. Never place a service-role key or administrator password in public files.
+
+The admin panel manages CMS records and media in Supabase. The current public pages are primarily static; editing CMS records does not automatically replace their hard-coded sections until a page is explicitly connected to the public CMS loader. Configure and test that integration before relying on CMS records as the live source of website content.
 
 ## Local preview
-Open `index.html` in a browser. No build step is required.
+
+Open `index.html` in a modern browser. No build step is required.
