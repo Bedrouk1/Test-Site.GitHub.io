@@ -8,13 +8,6 @@ create table if not exists public.bedox_projects (
  featured boolean not null default false, published boolean not null default false,
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
-create table if not exists public.bedox_products (
- id uuid primary key default gen_random_uuid(), title text not null, slug text unique not null,
- description text not null default '', price numeric(12,2) not null default 0,
- currency text not null default 'USD', image_url text, stock integer not null default 0,
- published boolean not null default false, created_at timestamptz not null default now(),
- updated_at timestamptz not null default now()
-);
 create table if not exists public.bedox_posts (
  id uuid primary key default gen_random_uuid(), title text not null, slug text unique not null,
  excerpt text not null default '', content text not null default '', cover_url text,
@@ -40,13 +33,12 @@ set search_path = '' as $$
 $$;
 
 alter table public.bedox_projects enable row level security;
-alter table public.bedox_products enable row level security;
 alter table public.bedox_posts enable row level security;
 alter table public.bedox_services enable row level security;
 alter table public.bedox_messages enable row level security;
 
-grant select on public.bedox_projects, public.bedox_products, public.bedox_posts, public.bedox_services to anon, authenticated;
-grant insert, update, delete on public.bedox_projects, public.bedox_products, public.bedox_posts, public.bedox_services to authenticated;
+grant select on public.bedox_projects, public.bedox_posts, public.bedox_services to anon, authenticated;
+grant insert, update, delete on public.bedox_projects, public.bedox_posts, public.bedox_services to authenticated;
 grant insert on public.bedox_messages to anon, authenticated;
 grant select, update, delete on public.bedox_messages to authenticated;
 
@@ -55,10 +47,6 @@ create policy "public reads published projects" on public.bedox_projects for sel
 drop policy if exists "admins manage projects" on public.bedox_projects;
 create policy "admins manage projects" on public.bedox_projects for all to authenticated using (public.bedox_is_admin()) with check (public.bedox_is_admin());
 
-drop policy if exists "public reads published products" on public.bedox_products;
-create policy "public reads published products" on public.bedox_products for select to anon, authenticated using (published or public.bedox_is_admin());
-drop policy if exists "admins manage products" on public.bedox_products;
-create policy "admins manage products" on public.bedox_products for all to authenticated using (public.bedox_is_admin()) with check (public.bedox_is_admin());
 
 drop policy if exists "public reads published posts" on public.bedox_posts;
 create policy "public reads published posts" on public.bedox_posts for select to anon, authenticated using (published or public.bedox_is_admin());
