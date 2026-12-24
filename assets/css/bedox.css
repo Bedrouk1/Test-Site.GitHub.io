@@ -38,3 +38,24 @@ p,h1,h2,h3,li{overflow-wrap:anywhere}
   .button{min-height:45px;padding-inline:15px}
   .closing-card{padding:29px 18px}
 }
+
+/* Admin feedback and media controls */
+.admin-notice{margin:14px 0;padding:11px 13px;border:1px solid var(--line-strong);border-radius:10px;background:#ffffff07;color:#cbd5ea;font-size:11px;line-height:1.9}
+.admin-notice[data-type="success"]{border-color:#5bc6a455;background:#5bc6a40c;color:#a6ead1}
+.admin-notice[data-type="error"]{border-color:#e58d8d66;background:#e58d8d0d;color:#ffc2c2}
+.admin-box button:disabled,.control button:disabled{opacity:.55;cursor:wait;transform:none}
+.control #mediaForm{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.control #mediaForm input[type=file]{flex:1 1 230px;min-width:0}
+.control .media-record>div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:4px 12px;min-width:0}
+.control .media-record>div img{grid-row:1 / span 3}
+.control .media-record>div a{color:var(--cyan);font-size:10px}
+.control .media-record>div b{overflow-wrap:anywhere;font-size:11px}
+@media(max-width:750px){
+ .control .dash{grid-template-columns:1fr;gap:12px}
+ .control .side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .control .workspace{min-width:0}
+ .control .adminform{grid-template-columns:minmax(0,1fr)}
+ .control .adminform .wide{grid-column:1}
+ .control .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .control .media-record{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+}
