@@ -23,4 +23,4 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
-Sitemap: https://bedrouk1.github.io/Bedrouk/sitemap.xml
+Sitemap: https://bedrouk1.github.io/Test-Site.GitHub.io/sitemap.xml
