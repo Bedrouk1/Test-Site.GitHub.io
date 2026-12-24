@@ -1,138 +1,80 @@
-<!-- BEDROUK | Project README -->
-
 <div align="center">
 
-# ✦ BEDROUK
+# BEDOX — Digital Studio
 
-### Digital Technology Platform · Academy · AI Lab · Tools
+**Ideas into reality.**
 
-<p>
-  <img src="https://img.shields.io/badge/STATUS-ACTIVE-22c55e?style=for-the-badge" alt="Project status: active" />
-  <img src="https://img.shields.io/badge/DESIGN-DARK%20FUTURISTIC-8b5cf6?style=for-the-badge" alt="Dark futuristic design" />
-  <img src="https://img.shields.io/badge/HOSTING-GITHUB%20PAGES-06b6d4?style=for-the-badge" alt="GitHub Pages" />
-</p>
+Independent digital studio focused on web experiences, software, games, and AI.
 
-**A digital universe for learning, AI exploration, practical utilities, and creative technology projects.**
-
-[🌐 Open Platform](https://bedrouk1.github.io/Bedrouk/) · [🧠 Explore AI Lab](https://bedrouk1.github.io/Bedrouk/ai-lab.html) · [🧰 Tools](https://bedrouk1.github.io/Bedrouk/tools.html) · [🚀 Projects](https://bedrouk1.github.io/Bedrouk/projects.html) · [🌐 Community](https://bedrouk1.github.io/Bedrouk/community.html) · [🎓 Academy Hub](https://bedrouk1.github.io/Bedrouk/academy.html) · [🤖 AI Tools Academy](https://bedrouk1.github.io/Bedrouk/ai-tools-academy.html) · [📚 ML Academy](https://bedrouk1.github.io/Bedrouk/ml-academy.html) · [💻 Repository](https://github.com/Bedrouk1/Bedrouk)
+[Open the website](https://bedrouk1.github.io/Test-Site.GitHub.io/) · [Projects](https://bedrouk1.github.io/Test-Site.GitHub.io/projects.html) · [Machine Learning Lab](https://bedrouk1.github.io/Test-Site.GitHub.io/ml-academy.html) · [Contact](https://bedrouk1.github.io/Test-Site.GitHub.io/contact.html)
 
 </div>
 
 ---
 
-## 🇬🇧 English
+## About
 
-### Overview
+Bedox builds practical digital experiences with an emphasis on clear product thinking, careful interface design, and reliable implementation.
 
-BEDROUK is a multi-section digital technology platform for learning, AI experimentation, practical browser utilities, projects, and community resources. A personal About page remains available, but it is no longer the main purpose of the homepage.
+## Public sections
 
-### Highlights
+- **Home** — company introduction and selected work.
+- **Services** — web design, software, game development, AI/ML, product design, and automation.
+- **Projects** — ECHO: The Last Civilization, AURA Agent, and Macro Studio.
+- **Machine Learning Lab** — bilingual, interactive learning path with lessons, examples, quizzes, and saved progress.
+- **Insights** — notes and educational articles.
+- **Contact** — opens a prefilled Telegram message for the visitor to review and send.
 
-- 🌌 Cinematic dark interface with violet and cyan ambient lighting
-- 📱 Responsive layouts for desktop, tablet, and mobile
-- 🪐 Custom vector artwork for the hero and profile sections
-- ✨ Lightweight scroll reveals, navigation feedback, and reduced-glow mode
-- 🧩 Dedicated project showcase for OpenFront, AURA Agent, and Macro Studio
-- 🧰 Browser-based Tools deck: text analysis, case conversion, JSON formatting, Base64/URL conversion, and whitespace cleanup
-- 🧪 AI Lab with a local prompt blueprint builder
-- 🌐 Dedicated Community and About pages
-- 🎓 Academy hub with separate AI Tools & LLMs and Machine Learning learning paths
-- 🧠 Interactive AI Tools curriculum covering prompting, ChatGPT, Claude, AI coding, workflows, quizzes, and progress tracking
-- 📚 Separate Machine Learning Academy with interactive lessons
-- ♿ Keyboard-friendly navigation, focus states, and reduced-motion support
-- ⚡ Static website with no build step or runtime framework required
+## Technology
 
-### Project structure
+- Static HTML, CSS, and JavaScript.
+- GitHub Pages hosting; no build step is required for the public pages.
+- Optional Supabase CMS for administrator-managed records and media.
+- Responsive layouts, keyboard focus states, and reduced-motion support.
+
+## Repository structure
 
 ```text
-Bedrouk/
-├── index.html                    # Main Digital Universe platform homepage
-├── ai-lab.html                   # AI concepts and interactive prompt builder
-├── projects.html                 # Dedicated project showcase
-├── tools.html                    # Browser-based utility deck
-├── community.html                # Community resources and feedback
-├── about.html                    # Platform background and principles
-├── assets/css/platform.css       # Shared platform design system
-├── assets/css/tools.css          # Tools page styles
-├── assets/js/platform.js         # Shared navigation and interactions
-├── assets/js/tools.js            # Functional browser utilities
-├── academy.html                  # Machine Learning learning space
-├── academy.css                   # Academy styles
-├── academy.js                    # Academy interactions
+.
+├── index.html
+├── services.html
+├── projects.html
+├── insights.html
+├── contact.html
+├── ml-academy.html
+├── admin.html
 ├── assets/
 │   ├── css/
-│   │   └── site.css              # Main portfolio styles
 │   ├── js/
-│   │   └── site.js               # Main portfolio interactions
 │   └── images/
-│       ├── hero-scene.svg        # Cosmic hero artwork
-│       └── hooded-profile.svg    # Profile illustration
-├── README.md
-└── supabase/                     # Existing backend-related resources
+├── academy.css
+├── academy.js
+├── sitemap.xml
+├── robots.txt
+├── scripts/
+│   └── site_check.py
+└── supabase/
+    └── bedox-cms.sql
 ```
 
-### Run locally
+## Local preview
 
-1. Clone or download this repository.
-2. Open `index.html` in a modern browser.
-3. Open `academy.html` to explore the Machine Learning learning area.
+Open `index.html` in a modern browser. The public site does not require a package manager or compilation step.
 
-No build step is required for the static website.
+## CMS setup
 
-### Deploy with GitHub Pages
+Read [BEDOX-CMS-SETUP.md](BEDOX-CMS-SETUP.md) before configuring Supabase. Never commit administrator credentials or a Supabase service-role key.
 
-1. Open **Settings → Pages** in the repository.
-2. Select **Deploy from a branch**.
-3. Choose `main` and the `/ (root)` folder.
-4. Save and wait for the deployment to complete.
+## Quality checks
 
----
+The repository includes a static audit script:
 
-## 🇮🇷 فارسی
+```bash
+python scripts/site_check.py
+```
 
-### درباره پروژه
-
-BEDROUK یک پلتفرم مستقل فناوری برای آموزش، آزمایش هوش مصنوعی، ابزارهای کاربردی و معرفی پروژه‌هاست. بخش معرفی شخصی فقط یکی از قسمت‌های سایت است و صفحه اصلی روی امکانات پلتفرم تمرکز دارد.
-
-### امکانات
-
-- 🌌 طراحی سینمایی با رنگ‌های بنفش و آبی نئونی
-- 📱 سازگار با موبایل، تبلت و دسکتاپ
-- 🪐 تصویرسازی‌های برداری اختصاصی برای بخش اصلی و پروفایل
-- ✨ انیمیشن‌های سبک، منوی موبایل و حالت کاهش نورهای تزئینی
-- 🧩 صفحه مستقل پروژه‌های OpenFront، AURA Agent و Macro Studio
-- 🧰 ابزارهای آنلاین برای تحلیل متن، قالب‌بندی JSON، تبدیل Base64 و URL و پاک‌سازی فاصله‌ها
-- 🧪 آزمایشگاه AI با سازنده تعاملی پرامپت
-- 🌐 صفحه‌های مستقل Community و About
-- 🧠 حفظ آکادمی مستقل آموزش Machine Learning
-- ♿ پشتیبانی از صفحه‌کلید و تنظیمات کاهش حرکت
-- ⚡ بدون نیاز به فرایند Build یا فریم‌ورک اجرایی
-
-### اجرای محلی
-
-مخزن را دریافت کن و فایل `index.html` را با مرورگر باز کن. برای ورود به آکادمی نیز فایل `academy.html` را اجرا کن.
+GitHub Actions also checks core-page metadata and links, sitemap references, CSS brace balance, and JavaScript syntax on pushes and pull requests.
 
 ---
 
-<div align="center">
-
-**Built with curiosity. Designed to keep learning.**
-
-<sub>BEDROUK · Personal project</sub>
-
-</div>
-
-
----
-
-## Copyright & usage
-
-The BEDROUK name, original visual design, page layouts, written learning content, illustrations, and project-specific source code in this repository are protected by copyright, unless a component is explicitly identified as third-party material.
-
-**All rights reserved.** Public availability of this repository does not grant permission to reproduce, republish, rebrand, or commercially reuse the original work. Please request written permission before reusing substantial portions of the site's original design, text, illustrations, or code.
-
-Third-party libraries, fonts, trademarks, and linked services remain the property of their respective owners and are governed by their own terms. This notice does not claim ownership of third-party material.
-
-For permissions or copyright concerns, contact: **bedroukx@gmail.com**.
-
-See [Copyright & Usage](copyright.html) on the live website.
+**BEDOX Digital Studio · Designed with intention.**
