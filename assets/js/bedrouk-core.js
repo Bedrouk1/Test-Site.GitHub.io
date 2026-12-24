@@ -19,6 +19,7 @@
   };
 
   async function start(){
+    if(reduced||mobile){makeFallback();return;}
     try{
       const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js');
       const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:'low-power'});
