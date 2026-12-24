@@ -7,4 +7,4 @@
 5. Copy the project URL and anon/public key into `assets/js/bedox-config.js`. Never use the service_role key in the browser.
 6. Open `admin.html` (or press Ctrl+Shift+B from the site) and sign in with the admin user's email and password.
 
-The CMS manages projects, products, articles, services, messages and media. The public website remains static until the public pages are connected to these tables; the admin panel itself is ready to manage the records after setup. Contact form persistence and live storefront checkout are separate integrations and are not enabled yet.
+The CMS manages projects, articles, services, messages and media. The storefront and product catalogue have been removed. The public website remains static until the public pages are connected to these tables; the admin panel itself is ready to manage the records after setup. Contact form persistence and live storefront checkout are separate integrations and are not enabled yet.
