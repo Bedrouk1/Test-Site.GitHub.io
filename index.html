@@ -78,7 +78,7 @@ const shafts=new THREE.Group();for(let i=0;i<7;i++){const beam=new THREE.Mesh(ne
 const lake=new Reflector(new THREE.PlaneGeometry(44,82),{clipBias:.003,textureWidth:512,textureHeight:512,color:0x7b9295});lake.rotation.x=-Math.PI/2;lake.position.set(roadX(-760)+43,.02,-760);scene.add(lake);
 const dustGeo=new THREE.BufferGeometry(),dustCount=240,dustPos=new Float32Array(dustCount*3);for(let i=0;i<dustCount;i++){dustPos[i*3]=(rand()-.5)*28;dustPos[i*3+1]=rand()*8;dustPos[i*3+2]=-rand()*900}dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd5d6bd,size:.12,transparent:true,opacity:.35,sizeAttenuation:true}));scene.add(dust);
 const stops=[['کرج',0],['آسارا',28],['گچسر',53],['تونل کندوان',84],['سیاه‌بیشه',112],['مرزن‌آباد',139],['چالوس',160]];
-let running=false,dist=0,speed=0,steer=0,gas=false,brake=false,laneX=0,last=performance.now(),impactCooldown=0;
+let running=false,dist=0,speed=0,steer=0,gas=false,brake=false,laneX=0,last=performance.now(),impactCooldown=0,hudTimer=0,lastHudSpeed='',lastHudKm='',lastHudPlace='';
 function reset(){dist=0;speed=0;laneX=0;steer=0;gas=false;brake=false;impactCooldown=0;running=true;player.position.set(roadX(65),.04,5);player.rotation.y=Math.PI;camera.position.set(player.position.x,5.3,17);camera.lookAt(player.position.x,1,-5);$('start').style.display='none';$('end').style.display='none';traffic.forEach((a,i)=>{a.z=-55-i*105;a.mesh.visible=true})}
 function update(dt,now){
  if(running){
@@ -98,7 +98,7 @@ function update(dt,now){
   camera.position.z=THREE.MathUtils.damp(camera.position.z,5-Math.cos(yaw)*12,7,dt);
   camera.lookAt(x+Math.sin(yaw)*10,1.05,5+Math.cos(yaw)*10);
   player.userData.wheels.forEach(w=>{w.rotation.x-=speed/3.6*dt/.39});
-  const p=stops.reduce((v,s)=>dist>=s[1]?s[0]:v,stops[0][0]);$('place').textContent=p;$('speed').textContent=fa(speed);$('km').textContent=fa(dist);$('fill').style.width=(dist/160*100)+'%';
+  hudTimer+=dt;if(hudTimer>=.18){hudTimer=0;const p=stops.reduce((v,s)=>dist>=s[1]?s[0]:v,stops[0][0]),hs=fa(speed),hk=fa(dist);if(p!==lastHudPlace){$('place').textContent=p;lastHudPlace=p}if(hs!==lastHudSpeed){$('speed').textContent=hs;lastHudSpeed=hs}if(hk!==lastHudKm){$('km').textContent=hk;lastHudKm=hk}$('fill').style.width=(dist/160*100)+'%';}
   grade.uniforms.uSpeed.value=speed;grade.uniforms.uTime.value=now*.001;
  }else{grade.uniforms.uSpeed.value=0;grade.uniforms.uTime.value=now*.001}
  impactCooldown=Math.max(0,impactCooldown-dt);
