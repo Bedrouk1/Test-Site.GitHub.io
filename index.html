@@ -93,7 +93,10 @@ function update(dt,now){
   const zMove=speed/3600*dt*60*6.5;dist+=zMove/6.5;
   const z=5-dist*6.5;
   if(dist>=160){dist=160;speed=0;running=false;$('end').style.display='flex'}
-  laneX+=steer*(.045+speed*.0009)*dt*60;laneX=THREE.MathUtils.clamp(laneX,-3.7,3.7);
+  // Speed-sensitive lateral movement in meters/second; bounded to keep the car inside the road.
+  const lateralRate=(.8+speed*.012)*steer;
+  laneX+=lateralRate*dt;
+  laneX=THREE.MathUtils.clamp(laneX,-3.65,3.65);
   const x=roadX(z)+laneX;player.position.set(x,Math.sin(dist*.8)*.018,z);
   const curve=roadX(z-2)-roadX(z+2);player.rotation.y=-Math.atan(curve/4)-steer*.12;player.rotation.z=-steer*.08*Math.min(speed/80,1);
   const desired=new THREE.Vector3(x+steer*.6,5.1,z+10.5);camera.position.lerp(desired,1-Math.exp(-3.4*dt));camera.lookAt(x*.35,1.15,z-18);
