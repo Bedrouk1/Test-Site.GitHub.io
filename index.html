@@ -17,7 +17,7 @@
 <div id="hud"><div class="stat location">📍 موقعیت<b id="place">خروجی کرج</b></div><div class="stat">سرعت km/h<b id="speed">۰</b></div><div class="stat">مسافت طی‌شده<b><span id="km">۰</span> / ۱۶۰ km</b></div></div><div id="progress"><div id="fill"></div></div>
 <div class="hint">فرمان چپ و راست · گاز و ترمز · مراقب خودروهای روبه‌رو باش</div>
 <div id="controls"><div class="cluster"><button class="ctrl steer" id="left" aria-label="چپ">◀</button><button class="ctrl steer" id="right" aria-label="راست">▶</button></div><div class="cluster"><button class="ctrl" id="brake">ترمز<br>▼</button><button class="ctrl" id="gas">گاز ▲</button></div></div>
-<div class="overlay" id="start"><div class="panel"><div class="eyebrow">ROAD 59 · IRAN · VERSION 6</div><div style="font-size:42px;margin:10px">🏔️ 🚙 🌲</div><h1>جاده چالوس</h1><div class="sub">از پیچ‌های البرز عبور کن، از تونل کندوان بگذر و به ساحل شمال برس.<br>یک مسیر سه‌بعدی با ترافیک، جنگل و جاده کوهستانی در انتظارت است.</div><button class="primary" id="startBtn">شروع رانندگی</button><div class="small">کنترل لمسی یا کلیدهای جهت‌دار · نمای تعقیب خودرو</div></div></div>
+<div class="overlay" id="start"><div class="panel"><div class="eyebrow">ROAD 59 · IRAN · VERSION 7</div><div style="font-size:42px;margin:10px">🏔️ 🚙 🌲</div><h1>جاده چالوس</h1><div class="sub">از پیچ‌های البرز عبور کن، از تونل کندوان بگذر و به ساحل شمال برس.<br>یک مسیر سه‌بعدی با ترافیک، جنگل و جاده کوهستانی در انتظارت است.</div><button class="primary" id="startBtn">شروع رانندگی</button><div class="small">کنترل لمسی یا کلیدهای جهت‌دار · نمای تعقیب خودرو</div></div></div>
 <div class="overlay" id="end" style="display:none"><div class="panel"><div style="font-size:45px">🌊</div><h1>به چالوس رسیدی!</h1><div class="sub">۱۶۰ کیلومتر از جاده ۵۹ را پشت سر گذاشتی.</div><button class="primary" id="again">رانندگی دوباره</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -90,7 +90,7 @@ function update(dt,now){
  if(running){
   speed+=(accel?30:0)*dt;speed-=(slow?65:10)*dt;speed=THREE.MathUtils.clamp(speed,0,235);
   steer=THREE.MathUtils.damp(steer,steerInput,5.5,dt);
-  const zMove=speed/3600*dt*60*6.5;dist+=zMove/6.5;
+  const distanceKm=speed*dt/3600;dist+=distanceKm;
   const z=5-dist*6.5;
   if(dist>=160){dist=160;speed=0;running=false;$('end').style.display='flex'}
   // Speed-sensitive lateral movement in meters/second; bounded to keep the car inside the road.
