@@ -17,7 +17,7 @@
 <div id="hud"><div class="stat location">📍 موقعیت<b id="place">خروجی کرج</b></div><div class="stat">سرعت km/h<b id="speed">۰</b></div><div class="stat">مسافت طی‌شده<b><span id="km">۰</span> / ۱۶۰ km</b></div></div><div id="progress"><div id="fill"></div></div>
 <div class="hint">فرمان چپ و راست · گاز و ترمز · مراقب خودروهای روبه‌رو باش</div>
 <div id="controls"><div class="cluster"><button class="ctrl steer" id="left" aria-label="چپ">◀</button><button class="ctrl steer" id="right" aria-label="راست">▶</button></div><div class="cluster"><button class="ctrl" id="brake">ترمز<br>▼</button><button class="ctrl" id="gas">گاز ▲</button></div></div>
-<div class="overlay" id="start"><div class="panel"><div class="eyebrow">ROAD 59 · IRAN · VERSION 9</div><div style="font-size:42px;margin:10px">🏔️ 🚙 🌲</div><h1>جاده چالوس</h1><div class="sub">از پیچ‌های البرز عبور کن، از تونل کندوان بگذر و به ساحل شمال برس.<br>یک مسیر سه‌بعدی با ترافیک، جنگل و جاده کوهستانی در انتظارت است.</div><button class="primary" id="startBtn">شروع رانندگی</button><div class="small">کنترل لمسی یا کلیدهای جهت‌دار · نمای تعقیب خودرو</div></div></div>
+<div class="overlay" id="start"><div class="panel"><div class="eyebrow">ROAD 59 · IRAN · VERSION 10</div><div style="font-size:42px;margin:10px">🏔️ 🚙 🌲</div><h1>جاده چالوس</h1><div class="sub">از پیچ‌های البرز عبور کن، از تونل کندوان بگذر و به ساحل شمال برس.<br>یک مسیر سه‌بعدی با ترافیک، جنگل و جاده کوهستانی در انتظارت است.</div><button class="primary" id="startBtn">شروع رانندگی</button><div class="small">کنترل لمسی یا کلیدهای جهت‌دار · نمای تعقیب خودرو</div></div></div>
 <div class="overlay" id="end" style="display:none"><div class="panel"><div style="font-size:45px">🌊</div><h1>به چالوس رسیدی!</h1><div class="sub">۱۶۰ کیلومتر از جاده ۵۹ را پشت سر گذاشتی.</div><button class="primary" id="again">رانندگی دوباره</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -96,8 +96,10 @@ function update(dt,now){
   // Speed-sensitive lateral movement in meters/second; bounded to keep the car inside the road.
   const lateralRate=(.8+speed*.012)*steer;
   laneX+=lateralRate*dt;
-  laneX=THREE.MathUtils.clamp(laneX,-3.65,3.65);
-  const x=roadX(z)+laneX;player.position.set(x,Math.sin(dist*.8)*.018,z);
+  laneX=THREE.MathUtils.clamp(laneX,-6.2,6.2);
+  const offRoad=Math.abs(laneX)>4.75;
+  if(offRoad){speed=Math.max(0,speed-34*dt);steerInput*=.94;}
+  const x=roadX(z)+laneX;player.position.set(x,offRoad?-.035:Math.sin(dist*.8)*.018,z);
   const curve=roadX(z-2)-roadX(z+2);player.rotation.y=-Math.atan(curve/4)-steer*.12;player.rotation.z=-steer*.08*Math.min(speed/80,1);
   const desired=new THREE.Vector3(x+steer*.6,5.1,z+10.5);camera.position.lerp(desired,1-Math.exp(-3.4*dt));camera.lookAt(x*.35,1.15,z-18);
   player.userData.wheels.forEach(w=>{w.rotation.x-=speed/3.6*dt/.43});
